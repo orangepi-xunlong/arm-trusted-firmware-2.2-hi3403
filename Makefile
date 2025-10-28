@@ -104,6 +104,8 @@ else
         LOG_LEVEL	:=	20
 endif
 
+BUILD_STRING := $(PLAT)
+
 # Default build string (git branch and commit)
 ifeq (${BUILD_STRING},)
         BUILD_STRING	:=	$(shell git describe --always --dirty --tags 2> /dev/null)

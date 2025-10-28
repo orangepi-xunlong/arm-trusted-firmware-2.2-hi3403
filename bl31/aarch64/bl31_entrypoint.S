@@ -27,10 +27,23 @@ func bl31_entrypoint
 	 * Stash the previous bootloader arguments x0 - x3 for later use.
 	 * ---------------------------------------------------------------
 	 */
+#if (defined(PLAT_ss928v100) || defined(PLAT_ss927v100))
+	ldr x0,  =OS_SYS_CTRL_REG2
+	ldr x1,  =OS_SYS_CTRL_REG4
+#elif defined(PLAT_ss528v100)
+	mov x0, 8
+	mov x1, 16
+#endif
+	ldr x20, [x0]
+	ldr x21, [x1]
+	mov x22, #0
+	mov x23, #0
+/*
 	mov	x20, x0
 	mov	x21, x1
 	mov	x22, x2
 	mov	x23, x3
+*/
 
 	/* --------------------------------------------------------------------
 	 * If PIE is enabled, fixup the Global descriptor Table and dynamic
